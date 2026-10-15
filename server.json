@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://replyatlas.com/integrations/mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "replyatlas-mcp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "transport": {
         "type": "stdio"
       },

@@ -3,6 +3,6 @@ import { VERSION } from "../src/index.js";
 
 describe("package scaffold", () => {
   it("exposes a version string", () => {
-    expect(VERSION).toBe("0.1.2");
+    expect(VERSION).toBe("0.1.3");
   });
 });

@@ -2,21 +2,25 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { ApiClient } from "./client.js";
+import { ApiClient, MISSING_KEY_MESSAGE } from "./client.js";
 import { loadConfig, handshake } from "./config.js";
 import { allTools } from "./tools/index.js";
 
-export const VERSION = "0.1.2";
+export const VERSION = "0.1.3";
 
 async function main(): Promise<void> {
   const cfg = loadConfig(process.env);
   const client = new ApiClient({ baseUrl: cfg.baseUrl, apiKey: cfg.apiKey });
 
-  // Fail fast with an actionable message before registering tools.
-  const who = await handshake(client);
-  console.error(
-    `[replyatlas-mcp] authenticated (plan=${who.plan}${who.email ? `, ${who.email}` : ""}) → ${cfg.baseUrl}`,
-  );
+  if (cfg.apiKey) {
+    // Fail fast with an actionable message before registering tools.
+    const who = await handshake(client);
+    console.error(
+      `[replyatlas-mcp] authenticated (plan=${who.plan}${who.email ? `, ${who.email}` : ""}) → ${cfg.baseUrl}`,
+    );
+  } else {
+    console.error(`[replyatlas-mcp] ${MISSING_KEY_MESSAGE} Tools are listed but every call will fail.`);
+  }
 
   const server = new McpServer({ name: "replyatlas", version: VERSION });
   for (const t of allTools(client)) {

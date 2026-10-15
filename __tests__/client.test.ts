@@ -22,6 +22,14 @@ function capturingFetch(status: number, body: unknown) {
 }
 
 describe("ApiClient", () => {
+  it("refuses to call the API without a key, without hitting the network", async () => {
+    const { impl, calls } = capturingFetch(200, { ok: true });
+    const client = new ApiClient({ baseUrl: "https://replyatlas.com", apiKey: undefined, fetchImpl: impl });
+    await expect(client.get("/api/v1/me")).rejects.toMatchObject({ status: 401, code: "missing_api_key" });
+    await expect(client.post("/api/v1/broadcasts", {})).rejects.toBeInstanceOf(ApiError);
+    expect(calls).toHaveLength(0);
+  });
+
   it("sends the bearer token and builds the URL with query params", async () => {
     const { impl, calls } = capturingFetch(200, { ok: true });
     const client = new ApiClient({

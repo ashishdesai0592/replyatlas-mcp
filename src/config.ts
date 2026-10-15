@@ -9,14 +9,12 @@ export interface MeResponse {
 
 export function loadConfig(env: NodeJS.ProcessEnv): {
   baseUrl: string;
-  apiKey: string;
+  apiKey: string | undefined;
 } {
-  const apiKey = env.REPLYATLAS_API_KEY?.trim();
-  if (!apiKey) {
-    throw new Error(
-      "REPLYATLAS_API_KEY is not set. Create an API key in ReplyAtlas → Settings → API Keys (requires a plan with API access) and set it in your MCP client config.",
-    );
-  }
+  // A missing key is allowed so the server can start and list its tools
+  // (registries like Glama introspect without credentials). Tool calls then
+  // fail with MISSING_KEY_MESSAGE instead.
+  const apiKey = env.REPLYATLAS_API_KEY?.trim() || undefined;
   const baseUrl = env.REPLYATLAS_BASE_URL?.trim() || DEFAULT_BASE_URL;
   return { baseUrl, apiKey };
 }

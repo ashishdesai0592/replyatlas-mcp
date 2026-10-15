@@ -38,15 +38,18 @@ export function friendlyMessage(status: number, code: string): string {
   return `Request failed (${status}: ${code}).`;
 }
 
+export const MISSING_KEY_MESSAGE =
+  "REPLYATLAS_API_KEY is not set. Create an API key in ReplyAtlas → Settings → API Keys (requires a plan with API access) and set it in your MCP client config.";
+
 interface ClientOpts {
   baseUrl: string;
-  apiKey: string;
+  apiKey: string | undefined;
   fetchImpl?: typeof fetch;
 }
 
 export class ApiClient {
   private readonly baseUrl: string;
-  private readonly apiKey: string;
+  private readonly apiKey: string | undefined;
   private readonly fetchImpl: typeof fetch;
 
   constructor(opts: ClientOpts) {
@@ -70,6 +73,7 @@ export class ApiClient {
   }
 
   private headers(withBody: boolean): Record<string, string> {
+    if (!this.apiKey) throw new ApiError(401, "missing_api_key", MISSING_KEY_MESSAGE);
     const h: Record<string, string> = { authorization: `Bearer ${this.apiKey}` };
     if (withBody) h["content-type"] = "application/json";
     return h;

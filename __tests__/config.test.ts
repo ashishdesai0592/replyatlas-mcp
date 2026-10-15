@@ -24,8 +24,8 @@ describe("loadConfig", () => {
     expect(cfg.baseUrl).toBe("https://staging.example.com");
   });
 
-  it("throws an actionable error when the key is missing", () => {
-    expect(() => loadConfig({} as NodeJS.ProcessEnv)).toThrow(/REPLYATLAS_API_KEY/);
+  it("allows a missing key so tools can still be listed", () => {
+    expect(loadConfig({ REPLYATLAS_API_KEY: "  " } as NodeJS.ProcessEnv).apiKey).toBeUndefined();
   });
 });
 
