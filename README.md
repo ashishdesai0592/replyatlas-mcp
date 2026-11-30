@@ -1,5 +1,9 @@
 # ReplyAtlas MCP Server
 
+[![CI](https://github.com/ashishdesai0592/replyatlas-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ashishdesai0592/replyatlas-mcp/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/replyatlas-mcp)](https://www.npmjs.com/package/replyatlas-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 <!-- mcp-name: io.github.ashishdesai0592/replyatlas -->
 
 Manage your [ReplyAtlas](https://replyatlas.com) account from Claude, Cursor or any
@@ -86,7 +90,7 @@ password or tokens.
 
 ```bash
 pnpm install
-pnpm test        # vitest
+pnpm test        # vitest (87 tests)
 pnpm build       # tsup → dist/index.js
 ```
 
@@ -95,6 +99,10 @@ pnpm build       # tsup → dist/index.js
 - Product: https://replyatlas.com
 - MCP setup guide: https://replyatlas.com/integrations/mcp
 - REST API docs: https://replyatlas.com/docs
+
+## Author
+
+Built by [Ashish Desai](https://www.linkedin.com/in/ashishdesai-android), creator of ReplyAtlas.
 
 ## License
 
